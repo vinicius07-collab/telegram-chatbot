@@ -18,18 +18,26 @@ def responder(message):
                 "Content-Type": "application/json"
             },
             json={
-                "model": "llama-3.3-70b-versatile",
+                "model": "openai/gpt-oss-120b",
                 "messages": [
                     {"role": "user", "content": message.text}
                 ]
-            }
+            },
+            timeout=60
         )
+
+        resposta.raise_for_status()
 
         dados = resposta.json()
         texto = dados["choices"][0]["message"]["content"]
+
         bot.reply_to(message, texto)
 
-    except Exception:
-        bot.reply_to(message, "Ops! Tive um problema. Tente novamente.")
+    except Exception as erro:
+        print("ERRO:", str(erro))
+        bot.reply_to(
+            message,
+            "Tive um problema ao responder. Tente novamente."
+        )
 
 bot.infinity_polling()
