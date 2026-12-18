@@ -20,7 +20,20 @@ def responder(message):
             json={
                 "model": "openai/gpt-oss-120b",
                 "messages": [
-                    {"role": "user", "content": message.text}
+                    {
+                        "role": "system",
+                        "content": (
+                            "Você é um assistente virtual inteligente, "
+                            "simpático e prestativo. "
+                            "Responda sempre em português do Brasil. "
+                            "Nunca responda em outro idioma, "
+                            "a menos que o usuário peça."
+                        )
+                    },
+                    {
+                        "role": "user",
+                        "content": message.text
+                    }
                 ]
             },
             timeout=60
